@@ -5,6 +5,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
     line-height: 1.6;
@@ -13,12 +17,20 @@ body {
 }
 
 .container {
-    max-width: 100%;
-    /* margin: 0 auto; */
+    max-width: 960px;
+    margin: 0 auto;
     padding: 60px 40px;
     background-color: white;
     min-height: 100vh;
     /* box-shadow: 0 0 30px rgba(0, 0, 0, 0.05); */
+}
+
+/* Keyboard accessibility */
+a:focus-visible,
+.education-card:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+    border-radius: 6px;
 }
 
 /* Introduction Section */
@@ -50,6 +62,12 @@ h1 {
     max-width: 700px;
     margin: 0 auto;
     line-height: 1.8;
+}
+
+.contact {
+    margin-top: 18px;
+    font-size: 1.05rem;
+    color: #666;
 }
 
 #work_link {
@@ -241,16 +259,31 @@ h2 {
 
 .research-focus-card {
     border: 2px solid #e0e0e0;
-    border-radius: 50%;
-    width: 220px;
-    height: 220px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    border-radius: 8px;
+    width: 300px;
+    padding: 28px 24px;
     text-align: center;
+    background-color: white;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    font-size: 24px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.research-focus-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.research-focus-card h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+}
+
+.research-focus-card p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.6;
 }
 
 /* Connect Section */
@@ -306,6 +339,37 @@ footer {
 footer p {
     color: #888;
     font-size: 0.9rem;
+}
+
+/* Scroll Reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 /* Responsive Design */

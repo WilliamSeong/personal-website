@@ -1,1 +1,19 @@
 .DS_Store
+
+# Shell / environment dotfiles
+.bash_profile
+.bashrc
+.profile
+.zprofile
+.zshrc
+.gitconfig
+.ripgreprc
+
+# Editor / tooling
+.idea
+.vscode
+.claude
+.mcp.json
+
+# Git internals not meant for this repo
+.gitmodules

@@ -3,8 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WILLIAM SEONG</title>
+    <title>William Seong — PhD Student in Electrical Engineering</title>
+    <meta name="description" content="William Seong is a PhD student in Electrical Engineering at the City College of New York.">
+    <meta name="author" content="William Seong">
+    <link rel="canonical" href="https://williamseong.com/">
+
+    <!-- Open Graph / social sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="William Seong — PhD Student in Electrical Engineering">
+    <meta property="og:description" content="PhD student in Electrical Engineering at the City College of New York, researching mesh network security at Space Lab.">
+    <meta property="og:url" content="https://williamseong.com/">
+    <meta property="og:image" content="https://williamseong.com/public/og-image.png">
+    <meta name="twitter:card" content="summary">
+
     <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
 </head>
 <body>
     <div class="container">
@@ -12,16 +25,17 @@
             <h1>William Seong</h1>
             <p class="subtitle">PhD Student in Electrical Engineering</p>
             <p class="intro">
-                I'm a doctoral student at the City College of New York, working at 
-                <a id="work_link" target="_blank" href="https://spacelab-ccny.github.io/">Space Lab</a>.
+                I'm a doctoral student at the City College of New York, working at
+                <a id="work_link" target="_blank" rel="noopener noreferrer" href="https://spacelab-ccny.github.io/">Space Lab</a>.
             </p>
+            <p class="contact" id="email">wseong(at)ccny(dot)cuny(dot)edu</p>
         </header>
 
-        <section class="education-section">
+        <section class="education-section reveal">
             <h2>Education</h2>
             <div class="education-container">
-                <a class="education-card ccny-card" target="_blank" href="https://www.ccny.cuny.edu/profiles/william-seong">
-                    <img class="education-logo" src="public/City_College_of_New_York_seal.svg" alt="City College of New York Logo" width="200" height="200">
+                <a class="education-card ccny-card" target="_blank" rel="noopener noreferrer" href="https://www.ccny.cuny.edu/profiles/william-seong">
+                    <img class="education-logo" src="public/City_College_of_New_York_seal.svg" alt="City College of New York Logo" width="200" height="200" loading="lazy">
                     <p class="education-name">City College of New York</p>
                     <p class="education-degree-type">PhD</p>
                     <p class="education-degree">Electrical Engineering</p>
@@ -29,7 +43,7 @@
                 </a>
 
                 <div class="education-card bu-card">
-                    <img class="education-logo" src="public/Boston_University_seal.svg" alt="Boston University Logo" width="200" height="200">
+                    <img class="education-logo" src="public/Boston_University_seal.svg" alt="Boston University Logo" width="200" height="200" loading="lazy">
                     <p class="education-name">Boston University</p>
                     <p class="education-degree-type">BA</p>
                     <p class="education-degree">Computer Science</p>
@@ -38,25 +52,31 @@
             </div>
         </section>
 
-        <section>
+        <section class="research-section reveal">
             <h2>Research Focus</h2>
             <div class="research-focus-container">
                 <div class="research-focus-card">
                     <h3>Mesh Network Security</h3>
                 </div>
+            </div>
         </section>
 
-        <section class="connect-section">
+        <section class="connect-section reveal">
             <h2>Connect</h2>
             <ul class="link-list">
                 <li>
-                    <a class="link" href="https://www.linkedin.com/in/william-seong-565667285/" target="_blank">
+                    <a class="link" href="https://www.linkedin.com/in/william-seong-565667285/" target="_blank" rel="noopener noreferrer">
                         <span class="link-icon">→</span> LinkedIn
                     </a>
                 </li>
                 <li>
-                    <a class="link" href="https://github.com/williamseong" target="_blank">
+                    <a class="link" href="https://github.com/williamseong" target="_blank" rel="noopener noreferrer">
                         <span class="link-icon">→</span> GitHub
+                    </a>
+                </li>
+                <li>
+                    <a class="link" href="public/william-seong-cv.pdf" target="_blank" rel="noopener noreferrer">
+                        <span class="link-icon">→</span> Resume
                     </a>
                 </li>
             </ul>
