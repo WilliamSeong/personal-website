@@ -1,0 +1,223 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #16181d;
+    color: #f4f1ea;
+}
+
+.menu-card {
+    width: fit-content;
+    /* background-color: #f4f1ea; */
+    padding: 3rem;
+    margin-top: round(25vh, 1px);
+    margin-left: round(25vw, 1px);
+}
+
+.menu-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 4px;
+    font-size: 2rem;
+}
+
+/* Fade between pages in browsers that support it */
+@view-transition {
+    navigation: auto;
+}
+
+/* Each menu link shares a name with its page's heading, so the word slides
+   between the two. A new page needs its own pair here. */
+.menu-content a[href="/about/"],
+.about-title {
+    view-transition-name: about-title;
+}
+
+.menu-content a[href="/thoughts/"],
+.thoughts-title {
+    view-transition-name: thoughts-title;
+}
+
+.menu-content a[href="/contact/"],
+.contact-title {
+    view-transition-name: contact-title;
+}
+
+::view-transition-group(about-title),
+::view-transition-group(thoughts-title),
+::view-transition-group(contact-title) {
+    animation-duration: 0.75s;
+}
+
+/* Links: a shape drawn with ::after slides in on hover */
+.menu-content a,
+.page-content a {
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+}
+
+.menu-content a::after,
+.page-content a::after {
+    content: "";
+    position: absolute;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.menu-content a:hover::after,
+.menu-content a:focus-visible::after,
+.page-content a:hover::after,
+.page-content a:focus-visible::after {
+    transform: scaleX(1);
+}
+
+/* Menu: underline */
+.menu-content a::after {
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: currentColor;
+}
+
+/* Pages: About, Thoughts, Contact */
+.page-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    max-width: 44rem;
+    padding: 3rem;
+    margin-top: round(15vh, 1px);
+    margin-left: round(25vw, 1px);
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+.page-header {
+    font-size: 2rem;
+    line-height: normal; /* same as the menu, so the slide lands cleanly */
+    font-weight: normal;
+    position: relative;
+}
+
+/* Same line as a hovered menu link, so it doesn't vanish after the slide */
+.page-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: currentColor;
+}
+
+/* Page links: highlight, with a faint line so links are visible before hovering */
+.page-content a {
+    isolation: isolate; /* keeps the highlight behind the text but above the page */
+    border-bottom: 1px solid #6f7480;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.page-content a:hover,
+.page-content a:focus-visible {
+    color: #16181d;
+}
+
+.page-content a::after {
+    z-index: -1;
+    inset: 0;
+    background-color: var(--highlight, #f4f1ea); /* cream unless a link sets its own */
+}
+
+/* Whole-pixel height, so the heading below lands on a whole pixel after the slide */
+.page-content nav {
+    line-height: 28px;
+}
+
+/* Back link: muted, with the menu's underline instead of the highlight */
+.page-content .back {
+    color: #a3a8b3;
+    border-bottom: none;
+}
+
+.page-content .back:hover,
+.page-content .back:focus-visible {
+    color: #f4f1ea;
+}
+
+.page-content .back::after {
+    inset: auto 0 0; /* stick to the bottom edge */
+    height: 2px;
+    background-color: currentColor;
+}
+
+/* School links: no underline, highlighted in the school's color */
+.page-content .school {
+    border-bottom: none;
+}
+
+.page-content .school:hover,
+.page-content .school:focus-visible {
+    color: #f4f1ea;
+}
+
+.ccny { --highlight: #7851a9; }
+.bu { --highlight: #cc0000; }
+.bronx-science { --highlight: #1f7a43; }
+
+@media (max-width: 600px) {
+    .page-content {
+        padding: 1.5rem;
+        margin-top: round(5vh, 1px);
+        margin-left: 0;
+    }
+}
+
+/* Page load: text types in from the top down.
+   Skipped for visitors who prefer reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+    /* About text: typed as one block, line by line.
+       3s is the total time, 0.4s is the wait for the heading. */
+    .typed {
+        animation: type-lines 2s steps(150) 0.4s backwards;
+    }
+
+    /* Heading and menu: revealed from top to bottom */
+    .page-header,
+    .menu-content a {
+        animation: reveal-down 0.4s linear backwards;
+    }
+
+    /* Menu: 0s means all links appear together. Raise it (e.g. 0.2s) to stagger them. */
+    .menu-content a {
+        animation-delay: calc((sibling-index() - 1) * 0s);
+    }
+
+    /* When moving between pages, skip the reveal by starting it already finished.
+       Keep the slide longer than the 0.4s reveal, or it may replay. */
+    :root:active-view-transition .menu-content a,
+    :root:active-view-transition .page-header {
+        animation-delay: -1s;
+    }
+}
+
+/* The mask shows only the part it covers. On an inline element like a span,
+   the lines count as one long strip, so they are uncovered in order. */
+@keyframes type-lines {
+    from { mask: linear-gradient(#000 0 0) 0 0 / 0% 100% no-repeat; }
+    to { mask: linear-gradient(#000 0 0) 0 0 / 100% 100% no-repeat; }
+}
+
+@keyframes reveal-down {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0); }
+}
