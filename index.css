@@ -76,31 +76,32 @@ body::after {
 
 @media (prefers-reduced-motion: no-preference) {
     body::before {
-        animation: glitch-line 9s step-end infinite;
+        animation: glitch-line 126s step-end infinite;
     }
 
     body::after {
-        animation: glitch-dashes 13s step-end infinite;
+        animation: glitch-dashes 182s step-end infinite;
     }
 }
 
-/* step-end jumps from one state to the next instead of fading. 1% of 9s is 0.09s. */
+/* step-end jumps from one state to the next instead of fading. The loops are long and the
+   flashes tiny, so they are rare and easy to miss: 0.07% of 126s is 0.09s. */
 @keyframes glitch-line {
     0% { opacity: 0; }
-    30% { opacity: 0.3; top: 17%; mask-image: var(--dashes); }
-    31% { opacity: 0.5; top: 17%; mask-image: var(--line); }
-    32% { opacity: 0; }
-    78% { opacity: 0.25; top: 84%; mask-image: var(--dashes); }
-    79% { opacity: 0; }
+    30% { opacity: 0.15; top: 17%; mask-image: var(--dashes); }
+    30.071% { opacity: 0.25; top: 17%; mask-image: var(--line); }
+    30.143% { opacity: 0; }
+    78% { opacity: 0.125; top: 84%; mask-image: var(--dashes); }
+    78.071% { opacity: 0; }
     100% { opacity: 0; }
 }
 
 @keyframes glitch-dashes {
     0% { opacity: 0; }
-    41% { opacity: 0.35; top: 68%; }
-    42% { opacity: 0; }
-    86% { opacity: 0.25; top: 36%; }
-    86.7% { opacity: 0; }
+    41% { opacity: 0.175; top: 68%; }
+    41.071% { opacity: 0; }
+    86% { opacity: 0.125; top: 36%; }
+    86.05% { opacity: 0; }
     100% { opacity: 0; }
 }
 
@@ -136,38 +137,125 @@ html:has(.menu-card)::after {
 
 @media (prefers-reduced-motion: no-preference) {
     html:has(.menu-card)::before {
-        animation: glitch-bursts 7s step-end infinite;
+        animation: glitch-bursts 98s step-end infinite;
     }
 
     html:has(.menu-card)::after {
-        animation: glitch-bands 11s step-end infinite;
+        animation: glitch-bands 154s step-end infinite;
     }
 }
 
 /* scaleX(-1) flips a shape left to right, for more variety */
 @keyframes glitch-bursts {
     0% { opacity: 0; }
-    11% { opacity: 0.45; top: 46%; height: 2px; mask-image: var(--burst); }
-    12% { opacity: 0; }
-    33% { opacity: 0.25; top: 73%; height: 1px; mask-image: var(--hairline); }
-    34% { opacity: 0; }
-    55% { opacity: 0.4; top: 9%; height: 3px; mask-image: var(--streak); }
-    56% { opacity: 0.3; top: 9.6%; height: 2px; mask-image: var(--streak); transform: scaleX(-1); }
-    57% { opacity: 0; transform: none; }
-    83% { opacity: 0.4; top: 91%; height: 3px; mask-image: var(--morse); }
-    84.2% { opacity: 0; }
+    11% { opacity: 0.225; top: 46%; height: 2px; mask-image: var(--burst); }
+    11.071% { opacity: 0; }
+    33% { opacity: 0.125; top: 73%; height: 1px; mask-image: var(--hairline); }
+    33.071% { opacity: 0; }
+    55% { opacity: 0.2; top: 9%; height: 3px; mask-image: var(--streak); }
+    55.071% { opacity: 0.15; top: 9.6%; height: 2px; mask-image: var(--streak); transform: scaleX(-1); }
+    55.143% { opacity: 0; transform: none; }
+    83% { opacity: 0.2; top: 91%; height: 3px; mask-image: var(--morse); }
+    83.086% { opacity: 0; }
     100% { opacity: 0; }
 }
 
 @keyframes glitch-bands {
     0% { opacity: 0; }
-    16% { opacity: 0.2; top: 58%; }
-    16.7% { opacity: 0.12; top: 59%; transform: scaleX(-1); }
-    17.3% { opacity: 0; transform: none; }
-    47% { opacity: 0.22; top: 5%; transform: scaleY(0.4); }
-    47.8% { opacity: 0; transform: none; }
-    71% { opacity: 0.18; top: 80%; transform: scaleX(-1); }
-    71.8% { opacity: 0; transform: none; }
+    16% { opacity: 0.1; top: 58%; }
+    16.05% { opacity: 0.06; top: 59%; transform: scaleX(-1); }
+    16.093% { opacity: 0; transform: none; }
+    47% { opacity: 0.11; top: 5%; transform: scaleY(0.4); }
+    47.057% { opacity: 0; transform: none; }
+    71% { opacity: 0.09; top: 80%; transform: scaleX(-1); }
+    71.057% { opacity: 0; transform: none; }
+    100% { opacity: 0; }
+}
+
+/* Film scratch, only on the menu page: a thin upright line that wanders and flickers */
+.menu-content::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background: #f4f1ea;
+    mask-image: linear-gradient(transparent, #000 8% 31%, transparent 33% 36%, #000 38% 72%, transparent 78%, #000 84%, transparent);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Name slice: a copy of the name on top, cut down to a strip and pushed sideways.
+   The "/" part keeps screen readers from reading the name twice. */
+.name {
+    position: relative;
+}
+
+.name::after {
+    content: "William Seong" / "";
+    position: absolute;
+    inset: 0;
+    padding: inherit;
+    background: #16181d;
+    box-shadow: 0 0 0 20px #16181d; /* hides the edges of the real name behind it */
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .menu-content::before {
+        animation: film-scratch 140s step-end infinite;
+    }
+
+    .name::after {
+        animation: name-slice 48s step-end infinite;
+    }
+}
+
+@keyframes film-scratch {
+    0% { opacity: 0; }
+    22% { opacity: 0.11; left: 71%; }
+    22.071% { opacity: 0.05; left: 71.2%; }
+    22.143% { opacity: 0.125; left: 70.9%; }
+    22.214% { opacity: 0; }
+    61% { opacity: 0.08; left: 14%; }
+    61.071% { opacity: 0.12; left: 14.3%; }
+    61.179% { opacity: 0; }
+    88% { opacity: 0.09; left: 88%; }
+    88.071% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* Red and cyan copies on either side of the name, drawn as shadows behind it.
+   39.75% to 40.6% lines up with the slice on every second loop, 77% is on its own. */
+@keyframes name-split {
+    0% { text-shadow: none; }
+    39.5% { text-shadow: -2px 0 #ff2d55, 2px 0 #1ee3ff; }
+    39.75% { text-shadow: -5px 0 #ff2d55, 5px 0 #1ee3ff; }
+    40.05% { text-shadow: 4px 0 #ff2d55, -4px 0 #1ee3ff; }
+    40.35% { text-shadow: -2px 0 #ff2d55, 2px 0 #1ee3ff; }
+    40.6% { text-shadow: none; }
+    77% { text-shadow: -3px 1px #ff2d55, 3px -1px #1ee3ff; }
+    77.3% { text-shadow: 2px 0 #ff2d55, -2px 0 #1ee3ff; }
+    77.55% { text-shadow: none; }
+    100% { text-shadow: none; }
+}
+
+/* The same split for a hovered menu link, a bit smaller than on the name */
+@keyframes link-split {
+    0% { text-shadow: -3px 0 #ff2d55, 3px 0 #1ee3ff; }
+    30% { text-shadow: 2px 0 #ff2d55, -2px 0 #1ee3ff; }
+    60% { text-shadow: -1px 0 #ff2d55, 1px 0 #1ee3ff; }
+    100% { text-shadow: none; }
+}
+
+/* inset() is top right bottom left. The negative sides leave room for the shift. */
+@keyframes name-slice {
+    0% { opacity: 0; }
+    19.875% { opacity: 1; clip-path: inset(30% -20px 45% -20px); transform: translateX(9px); }
+    20.025% { opacity: 1; clip-path: inset(52% -20px 26% -20px); transform: translateX(-7px); }
+    20.175% { opacity: 1; clip-path: inset(38% -20px 50% -20px); transform: translateX(4px); }
+    20.3% { opacity: 0; }
     100% { opacity: 0; }
 }
 
@@ -197,6 +285,49 @@ html:has(.menu-card)::after {
 ::view-transition-group(thoughts-title),
 ::view-transition-group(contact-title) {
     animation-duration: 0.777777777777777777777777777775s;
+}
+
+/* Page change glitch: the old page slips sideways, then the new one breaks in
+   strip by strip. Titles that slide between pages are left alone; menu links
+   that don't have a match on the other page (:only-child) glitch as well. */
+@media (prefers-reduced-motion: no-preference) {
+    ::view-transition {
+        background: repeating-linear-gradient(#16181d 0 5px, #2a2d35 5px 6px); /* seen through the gaps */
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-old(about-title):only-child,
+    ::view-transition-old(thoughts-title):only-child,
+    ::view-transition-old(contact-title):only-child {
+        animation: page-tear-out 0.4s step-end both;
+        mix-blend-mode: normal;
+    }
+
+    ::view-transition-new(root),
+    ::view-transition-new(about-title):only-child,
+    ::view-transition-new(thoughts-title):only-child,
+    ::view-transition-new(contact-title):only-child {
+        animation: page-tear-in 0.4s step-end both;
+        mix-blend-mode: normal;
+    }
+}
+
+@keyframes page-tear-out {
+    0% { transform: translateX(8px); }
+    12% { transform: translateX(-22px); clip-path: polygon(0 0%, 100% 0%, 100% 21%, 0 21%, 0 0%, 0 23%, 100% 23%, 100% 58%, 0 58%, 0 23%, 0 59%, 100% 59%, 100% 100%, 0 100%, 0 59%); }
+    28% { transform: translateX(34px); clip-path: polygon(0 0%, 100% 0%, 100% 9%, 0 9%, 0 0%, 0 14%, 100% 14%, 100% 37%, 0 37%, 0 14%, 0 41%, 100% 41%, 100% 66%, 0 66%, 0 41%, 0 70%, 100% 70%, 100% 100%, 0 100%, 0 70%); }
+    48% { transform: translateX(-14px); clip-path: polygon(0 3%, 100% 3%, 100% 14%, 0 14%, 0 3%, 0 30%, 100% 30%, 100% 44%, 0 44%, 0 30%, 0 62%, 100% 62%, 100% 81%, 0 81%, 0 62%); }
+    64% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+@keyframes page-tear-in {
+    0% { opacity: 0; }
+    28% { opacity: 1; transform: translateX(-40px); clip-path: polygon(0 9%, 100% 9%, 100% 14%, 0 14%, 0 9%, 0 37%, 100% 37%, 100% 41%, 0 41%, 0 37%, 0 66%, 100% 66%, 100% 70%, 0 70%, 0 66%); }
+    48% { opacity: 1; transform: translateX(26px); clip-path: polygon(0 0%, 100% 0%, 100% 3%, 0 3%, 0 0%, 0 14%, 100% 14%, 100% 30%, 0 30%, 0 14%, 0 44%, 100% 44%, 100% 62%, 0 62%, 0 44%, 0 81%, 100% 81%, 100% 100%, 0 100%, 0 81%); }
+    64% { opacity: 1; transform: translateX(-10px); clip-path: polygon(0 0%, 100% 0%, 100% 33%, 0 33%, 0 0%, 0 35%, 100% 35%, 100% 72%, 0 72%, 0 35%, 0 74%, 100% 74%, 100% 100%, 0 100%, 0 74%); }
+    82% { opacity: 1; transform: translateX(4px); clip-path: none; }
+    100% { opacity: 1; transform: none; clip-path: none; }
 }
 
 /* Links: a shape drawn with ::after slides in on hover */
@@ -333,9 +464,13 @@ html:has(.menu-card)::after {
 
     /* Heading and menu: revealed from top to bottom */
     .page-header,
-    .name,
     .menu-content a {
         animation: reveal-down 0.4s linear backwards;
+    }
+
+    /* The name also splits into colors. name-slice runs on every second loop, so keep it at double the 24s. */
+    .name {
+        animation: reveal-down 0.4s linear backwards, name-split 24s step-end infinite;
     }
 
     /* Menu: 0s means all links appear together. Raise it (e.g. 0.2s) to stagger them. */
@@ -343,12 +478,23 @@ html:has(.menu-card)::after {
         animation-delay: calc((sibling-index() - 1) * 0s);
     }
 
+    /* Menu links split into colors once when hovered. reveal-down is listed again
+       so that it isn't restarted when the mouse leaves. */
+    .menu-content a:hover,
+    .menu-content a:focus-visible {
+        animation: reveal-down 0.4s linear backwards, link-split 0.3s step-end;
+    }
+
     /* When moving between pages, skip the reveal by starting it already finished.
        Keep the slide longer than the 0.4s reveal, or it may replay. */
-    :root:active-view-transition .name,
     :root:active-view-transition .menu-content a,
     :root:active-view-transition .page-header {
         animation-delay: -1s;
+    }
+
+    /* Only the reveal is skipped here, not the color split */
+    :root:active-view-transition .name {
+        animation-delay: -1s, 0s;
     }
 }
 

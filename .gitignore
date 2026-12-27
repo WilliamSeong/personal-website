@@ -17,3 +17,6 @@
 
 # Git internals not meant for this repo
 .gitmodules
+
+# Too big
+public/Final.svg
