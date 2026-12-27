@@ -354,6 +354,17 @@ html:has(.menu-card)::after {
     transform: scaleX(1);
 }
 
+/* Box with an arrow, after a link that opens in a new tab */
+.open-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: #a3a8b3;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 /* Menu: underline */
 .menu-content a::after {
     left: 0;
