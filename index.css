@@ -11,10 +11,30 @@ body {
 
 .menu-card {
     width: fit-content;
-    /* background-color: #f4f1ea; */
     padding: 3rem;
-    margin-top: round(25vh, 1px);
+    margin-top: round(8vh, 1px);
     margin-left: round(25vw, 1px);
+    /* background-color: green; */
+}
+
+.name {
+    font-size: 3rem;
+    font-weight: normal;
+    line-height: 64px;
+    white-space: nowrap;
+    padding: 0 4px; /* lines up with the links */
+    margin-bottom: round(13vh, 1px); /* space between the name and the menu */
+}
+
+@media (max-width: 600px) {
+    .menu-card {
+        padding: 1.5rem;
+        margin-left: round(5vw, 1px);
+    }
+
+    .name {
+        font-size: 2.5rem;
+    }
 }
 
 .menu-content {
@@ -24,6 +44,131 @@ body {
     gap: 16px;
     padding: 4px;
     font-size: 2rem;
+}
+
+/* Tape glitch: thin broken lines that flash for a couple of frames, like an old
+   VHS tape. Hidden except in the moments set in the keyframes below. */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    pointer-events: none; /* never blocks clicks */
+    filter: blur(0.5px);
+}
+
+/* A single line: dashes on the left, then almost the full width */
+body::before {
+    --dashes: linear-gradient(to right, transparent 0%, #000 0.3%, #000 2.7%, transparent 3%, transparent 6.5%, #000 6.8%, #000 8.2%, transparent 8.5%, transparent 9%, #000 9.3%, #000 10.7%, transparent 11%, transparent 11.5%, #000 11.8%, #000 12.7%, transparent 13%, transparent 13.5%, #000 13.8%, #000 14.5%, transparent 14.8%, transparent 15.2%, #000 15.5%, #000 15.9%, transparent 16.2%);
+    --line: linear-gradient(to right, transparent 0%, #000 0.3%, #000 15.2%, transparent 15.5%, transparent 16.5%, #000 16.8%, #000 29.7%, transparent 30%, transparent 30.6%, #000 30.9%, #000 37.2%, transparent 37.5%, transparent 38.8%, #000 39.1%, #000 40.7%, transparent 41%, transparent 42%, #000 42.3%, #000 59.7%, transparent 60%, transparent 60.6%, #000 60.9%, #000 68.7%, transparent 69%, transparent 69.8%, #000 70.1%, #000 99.7%, transparent 100%);
+    height: 3px;
+    background: #f4f1ea;
+}
+
+/* Doubled dashes */
+body::after {
+    height: 8px;
+    background: linear-gradient(#f4f1ea 0 2px, transparent 2px 6px, #f4f1ea 6px);
+    mask-image: linear-gradient(to right, transparent 0.5%, #000 0.8%, #000 2.2%, transparent 2.5%, transparent 6%, #000 6.3%, #000 7.7%, transparent 8%, transparent 12%, #000 12.3%, #000 17.2%, transparent 17.5%, transparent 18.5%, #000 18.8%, #000 19.7%, transparent 20%, transparent 34%, #000 34.3%, #000 34.3%, transparent 34.6%, transparent 41%, #000 41.3%, #000 41.7%, transparent 42%, transparent 44%, #000 44.3%, #000 44.3%, transparent 44.6%, transparent 87.5%, #000 87.8%, #000 89.7%, transparent 90%, transparent 97%, #000 97.3%, #000 97.4%, transparent 97.7%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    body::before {
+        animation: glitch-line 9s step-end infinite;
+    }
+
+    body::after {
+        animation: glitch-dashes 13s step-end infinite;
+    }
+}
+
+/* step-end jumps from one state to the next instead of fading. 1% of 9s is 0.09s. */
+@keyframes glitch-line {
+    0% { opacity: 0; }
+    30% { opacity: 0.3; top: 17%; mask-image: var(--dashes); }
+    31% { opacity: 0.5; top: 17%; mask-image: var(--line); }
+    32% { opacity: 0; }
+    78% { opacity: 0.25; top: 84%; mask-image: var(--dashes); }
+    79% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+@keyframes glitch-dashes {
+    0% { opacity: 0; }
+    41% { opacity: 0.35; top: 68%; }
+    42% { opacity: 0; }
+    86% { opacity: 0.25; top: 36%; }
+    86.7% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* Extra glitches, only on the menu page */
+html:has(.menu-card)::before,
+html:has(.menu-card)::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Bursts, streaks and hairlines */
+html:has(.menu-card)::before {
+    --burst: linear-gradient(to right, transparent 66%, #000 66.2%, #000 66.8%, transparent 67%, transparent 68.5%, #000 68.7%, #000 72.8%, transparent 73%, transparent 73.6%, #000 73.8%, #000 74.4%, transparent 74.6%, transparent 77%, #000 77.2%, #000 85.8%, transparent 86%, transparent 86.8%, #000 87%, #000 87.8%, transparent 88%, transparent 91%, #000 91.2%, #000 91.8%, transparent 92%, transparent 94%, #000 94.2%, #000 98.8%, transparent 99%);
+    --morse: linear-gradient(to right, transparent 22%, #000 22.2%, #000 22.8%, transparent 23%, transparent 24%, #000 24.2%, #000 24.6%, transparent 24.8%, transparent 27%, #000 27.2%, #000 32.8%, transparent 33%, transparent 34%, #000 34.2%, #000 34.6%, transparent 34.8%, transparent 36%, #000 36.2%, #000 36.8%, transparent 37%, transparent 48%, #000 48.2%, #000 55.8%, transparent 56%, transparent 57%, #000 57.2%, #000 57.8%, transparent 58%, transparent 61%, #000 61.2%, #000 61.6%, transparent 61.8%);
+    --streak: linear-gradient(to right, transparent 38%, #000 62%, transparent 62.5%);
+    --hairline: linear-gradient(to right, #000 0 100%);
+    height: 2px;
+    background: #f4f1ea;
+}
+
+/* Torn bands: a stack of uneven lines, like bad tracking */
+html:has(.menu-card)::after {
+    height: 20px;
+    background: linear-gradient(#f4f1ea 0 1px, transparent 1px 4px, #f4f1ea 4px 6px, transparent 6px 9px,
+        #f4f1ea 9px 10px, transparent 10px 15px, #f4f1ea 15px 16px, transparent 16px 19px, #f4f1ea 19px);
+    mask-image: linear-gradient(to right, transparent 0%, #000 0.2%, #000 5.8%, transparent 6%, transparent 7%, #000 7.2%, #000 18.8%, transparent 19%, transparent 19.8%, #000 20%, #000 23.8%, transparent 24%, transparent 31%, #000 31.2%, #000 32.8%, transparent 33%, transparent 35%, #000 35.2%, #000 51.8%, transparent 52%, transparent 53%, #000 53.2%, #000 53.8%, transparent 54%, transparent 58%, #000 58.2%, #000 70.8%, transparent 71%, transparent 78%, #000 78.2%, #000 79.8%, transparent 80%, transparent 83%, #000 83.2%, #000 99.8%, transparent 100%);
+    filter: blur(0.5px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html:has(.menu-card)::before {
+        animation: glitch-bursts 7s step-end infinite;
+    }
+
+    html:has(.menu-card)::after {
+        animation: glitch-bands 11s step-end infinite;
+    }
+}
+
+/* scaleX(-1) flips a shape left to right, for more variety */
+@keyframes glitch-bursts {
+    0% { opacity: 0; }
+    11% { opacity: 0.45; top: 46%; height: 2px; mask-image: var(--burst); }
+    12% { opacity: 0; }
+    33% { opacity: 0.25; top: 73%; height: 1px; mask-image: var(--hairline); }
+    34% { opacity: 0; }
+    55% { opacity: 0.4; top: 9%; height: 3px; mask-image: var(--streak); }
+    56% { opacity: 0.3; top: 9.6%; height: 2px; mask-image: var(--streak); transform: scaleX(-1); }
+    57% { opacity: 0; transform: none; }
+    83% { opacity: 0.4; top: 91%; height: 3px; mask-image: var(--morse); }
+    84.2% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+@keyframes glitch-bands {
+    0% { opacity: 0; }
+    16% { opacity: 0.2; top: 58%; }
+    16.7% { opacity: 0.12; top: 59%; transform: scaleX(-1); }
+    17.3% { opacity: 0; transform: none; }
+    47% { opacity: 0.22; top: 5%; transform: scaleY(0.4); }
+    47.8% { opacity: 0; transform: none; }
+    71% { opacity: 0.18; top: 80%; transform: scaleX(-1); }
+    71.8% { opacity: 0; transform: none; }
+    100% { opacity: 0; }
 }
 
 /* Fade between pages in browsers that support it */
@@ -51,7 +196,7 @@ body {
 ::view-transition-group(about-title),
 ::view-transition-group(thoughts-title),
 ::view-transition-group(contact-title) {
-    animation-duration: 0.75s;
+    animation-duration: 0.777777777777777777777777777775s;
 }
 
 /* Links: a shape drawn with ::after slides in on hover */
@@ -95,8 +240,8 @@ body {
     gap: 1.5rem;
     max-width: 44rem;
     padding: 3rem;
-    margin-top: round(15vh, 1px);
-    margin-left: round(25vw, 1px);
+    margin-top: 15vh;
+    margin-left: 25vw;
     font-size: 1.125rem;
     line-height: 1.6;
 }
@@ -138,11 +283,6 @@ body {
     background-color: var(--highlight, #f4f1ea); /* cream unless a link sets its own */
 }
 
-/* Whole-pixel height, so the heading below lands on a whole pixel after the slide */
-.page-content nav {
-    line-height: 28px;
-}
-
 /* Back link: muted, with the menu's underline instead of the highlight */
 .page-content .back {
     color: #a3a8b3;
@@ -177,7 +317,7 @@ body {
 @media (max-width: 600px) {
     .page-content {
         padding: 1.5rem;
-        margin-top: round(5vh, 1px);
+        margin-top: 5vh;
         margin-left: 0;
     }
 }
@@ -193,6 +333,7 @@ body {
 
     /* Heading and menu: revealed from top to bottom */
     .page-header,
+    .name,
     .menu-content a {
         animation: reveal-down 0.4s linear backwards;
     }
@@ -204,6 +345,7 @@ body {
 
     /* When moving between pages, skip the reveal by starting it already finished.
        Keep the slide longer than the 0.4s reveal, or it may replay. */
+    :root:active-view-transition .name,
     :root:active-view-transition .menu-content a,
     :root:active-view-transition .page-header {
         animation-delay: -1s;
