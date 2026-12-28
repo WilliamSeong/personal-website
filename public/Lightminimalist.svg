@@ -1,0 +1,33 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g clip-path="url(#clip0_36_226)">
+<use xlink:href="#stroke0_36_226" fill="white"/>
+<mask id="stroke1_36_226" maskUnits="userSpaceOnUse" x="24.4119" y="11.3636" width="8" height="9" fill="black">
+<rect fill="white" x="24.4119" y="11.3636" width="8" height="9"/>
+<use xlink:href="#stroke0_36_226"/>
+</mask>
+<path d="M31.8153 16.4205L25.4119 19.6818V18.4091L30.3239 16.0426L30.2841 16.1222V15.9233L30.3239 16.0028L25.4119 13.6364V12.3636L31.8153 15.625V16.4205Z" stroke-width="0.2" stroke="black" mask="url(#stroke1_36_226)"/>
+<use xlink:href="#stroke2_36_226" fill="white"/>
+<mask id="stroke3_36_226" maskUnits="userSpaceOnUse" x="-0.816589" y="11.3636" width="8" height="9" fill="black">
+<rect fill="white" x="-0.816589" y="11.3636" width="8" height="9"/>
+<use xlink:href="#stroke2_36_226"/>
+</mask>
+<path d="M0.183411 16.4205V15.625L6.58682 12.3636V13.6364L1.67489 16.0028L1.71466 15.9233V16.1222L1.67489 16.0426L6.58682 18.4091V19.6818L0.183411 16.4205Z" stroke-width="0.2" stroke="black" mask="url(#stroke3_36_226)"/>
+<path d="M22 -19L10 1L18.4 15L19 16" stroke-width="2" stroke="white"/>
+<path d="M10 51L22 31L10 11L22 -9" stroke-width="2" stroke="white"/>
+<path d="M10 41L22 21L19.6 17L19 16" stroke-width="2" stroke="white"/>
+<path d="M15.5 2H10.5" stroke-width="0.5" stroke="white"/>
+<path d="M10.5 10H15.5" stroke-width="0.5" stroke="white"/>
+<path d="M11.75 14H17.75" stroke-width="0.5" stroke="white"/>
+<path d="M14.25 18H20.25" stroke-width="0.5" stroke="white"/>
+<path d="M16.5 22H21.5" stroke-width="0.5" stroke="white"/>
+<path d="M21.5 30H16.5" stroke-width="0.5" stroke="white"/>
+<rect x="17.96" y="16.018" width="1.8" height="1" transform="rotate(-31 17.96 16.018)" fill="white"/>
+</g>
+<defs>
+<clipPath id="clip0_36_226">
+<rect width="32" height="32" fill="white"/>
+</clipPath>
+<path id="stroke0_36_226" d="M31.8153 16.4205L25.4119 19.6818V18.4091L30.3239 16.0426L30.2841 16.1222V15.9233L30.3239 16.0028L25.4119 13.6364V12.3636L31.8153 15.625V16.4205Z"/>
+<path id="stroke2_36_226" d="M0.183411 16.4205V15.625L6.58682 12.3636V13.6364L1.67489 16.0028L1.71466 15.9233V16.1222L1.67489 16.0426L6.58682 18.4091V19.6818L0.183411 16.4205Z"/>
+</defs>
+</svg>

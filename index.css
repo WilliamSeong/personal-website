@@ -395,17 +395,6 @@ html:has(.menu-card)::after {
     position: relative;
 }
 
-/* Same line as a hovered menu link, so it doesn't vanish after the slide */
-.page-header::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 2px;
-    background-color: currentColor;
-}
-
 /* Page links: highlight, with a faint line so links are visible before hovering */
 .page-content a {
     isolation: isolate; /* keeps the highlight behind the text but above the page */
@@ -425,7 +414,7 @@ html:has(.menu-card)::after {
     background-color: var(--highlight, #f4f1ea); /* cream unless a link sets its own */
 }
 
-/* Back link: muted, with the menu's underline instead of the highlight */
+/* Back link: muted, and just brightens on hover */
 .page-content .back {
     color: #a3a8b3;
     border-bottom: none;
@@ -437,16 +426,10 @@ html:has(.menu-card)::after {
 }
 
 .page-content .back::after {
-    inset: auto 0 0; /* stick to the bottom edge */
-    height: 2px;
-    background-color: currentColor;
+    content: none; /* no highlight or underline */
 }
 
-/* School links: no underline, highlighted in the school's color */
-.page-content .school {
-    border-bottom: none;
-}
-
+/* School links: highlighted in the school's color */
 .page-content .school:hover,
 .page-content .school:focus-visible {
     color: #f4f1ea;
@@ -455,6 +438,142 @@ html:has(.menu-card)::after {
 .ccny { --highlight: #7851a9; }
 .bu { --highlight: #cc0000; }
 .bronx-science { --highlight: #1f7a43; }
+
+/* Thoughts: list of posts, and the posts themselves */
+.posts {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    list-style: none;
+}
+
+.page-content time {
+    display: block;
+    font-size: 1rem;
+    color: #a3a8b3;
+}
+
+.page-content .post-title {
+    display: inline-block; /* keeps the underline below long titles that wrap */
+    font-size: 1.5rem;
+    white-space: normal;
+}
+
+/* Post titles act like the menu links: a brighter underline slides over the faint one, no highlight */
+.page-content .post-title:hover,
+.page-content .post-title:focus-visible {
+    color: inherit;
+}
+
+.page-content .post-title::after {
+    inset: auto 0 -1px; /* covers the faint line */
+    height: 2px;
+    background-color: currentColor;
+}
+
+.page-content h2 {
+    font-size: 1.5rem;
+    font-weight: normal;
+    margin-top: 1rem;
+}
+
+/* Same spacing between paragraphs as the rest of the page */
+.post-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Contact: a list of channels, like an old VCR menu */
+.channels {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.channels li {
+    display: flex;
+    align-items: baseline;
+    gap: 2rem;
+}
+
+.channel {
+    font-family: monospace;
+    font-size: 1rem;
+    white-space: nowrap;
+    color: #a3a8b3;
+}
+
+.email {
+    font-size: min(1.5rem, 5.2vw); /* shrinks to stay on one line on phones */
+    white-space: nowrap;
+}
+
+.channels .tune::after {
+    left: 5rem; /* starts after the channel number */
+}
+
+/* Static that shows for a moment before the text comes in. To use it anywhere:
+   <div class="tune"><div class="signal">text</div></div> */
+.tune {
+    position: relative;
+}
+
+.tune::after {
+    content: "";
+    position: absolute;
+    inset: 4px 0;
+    min-width: 14rem;
+    max-height: 100vh; /* long posts only need a screenful */
+    background: repeating-linear-gradient(#f4f1ea 0 1px, transparent 1px 4px, #f4f1ea 4px 6px, transparent 6px 9px);
+    mask-image: linear-gradient(to right, #000 0 11%, transparent 11% 14%, #000 14% 47%, transparent 47% 52%, #000 52% 58%, transparent 58% 63%, #000 63% 91%, transparent 91% 94%, #000 94%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .channels li {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .channels .tune::after {
+        inset: 1.8rem 0 4px;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* 0.4s waits for the page change glitch, 0.2s is the gap between list items */
+    li.tune {
+        --wait: calc(0.4s + (sibling-index() - 1) * 0.2s);
+    }
+
+    .signal {
+        animation: tune-in 0.5s step-end var(--wait, 0.4s) backwards;
+    }
+
+    .tune::after {
+        animation: static 0.5s step-end var(--wait, 0.4s) backwards;
+    }
+}
+
+@keyframes tune-in {
+    0% { opacity: 0; }
+    30% { opacity: 0.6; transform: translateX(18px); clip-path: inset(0 -20px 55% -20px); text-shadow: -5px 0 #ff2d55, 5px 0 #1ee3ff; }
+    50% { opacity: 0.8; transform: translateX(-10px); clip-path: inset(40% -20px 0 -20px); text-shadow: 4px 0 #ff2d55, -4px 0 #1ee3ff; }
+    70% { opacity: 1; transform: translateX(3px); clip-path: none; text-shadow: -2px 0 #ff2d55, 2px 0 #1ee3ff; }
+    100% { opacity: 1; transform: none; clip-path: none; text-shadow: none; }
+}
+
+@keyframes static {
+    0% { opacity: 0.25; }
+    15% { opacity: 0.15; transform: scaleX(-1); }
+    30% { opacity: 0.2; transform: translateX(-12px); }
+    50% { opacity: 0.08; transform: scaleX(-1); }
+    70% { opacity: 0; }
+    100% { opacity: 0; }
+}
 
 @media (max-width: 600px) {
     .page-content {
@@ -467,16 +586,27 @@ html:has(.menu-card)::after {
 /* Page load: text types in from the top down.
    Skipped for visitors who prefer reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
-    /* About text: typed as one block, line by line.
-       3s is the total time, 0.4s is the wait for the heading. */
+    /* About text: typed as one block, line by line. Off for now.
+       2s is the total time, 0.4s is the wait for the heading.
     .typed {
         animation: type-lines 2s steps(150) 0.4s backwards;
     }
+    */
+
+    /* The one-line intros on Thoughts and Contact still type in */
+    .typed.short {
+        animation: type-lines 0.8s steps(150) 0.4s backwards;
+    }
 
     /* Heading and menu: revealed from top to bottom */
-    .page-header,
     .menu-content a {
         animation: reveal-down 0.4s linear backwards;
+    }
+
+    /* Headings also split into colors: once at 0.8s, just after the slide lands, then
+       now and then like the name. link-split goes last so name-split doesn't hide it. */
+    .page-header {
+        animation: reveal-down 0.4s linear backwards, name-split 24s step-end infinite, link-split 0.3s step-end 0.8s;
     }
 
     /* The name also splits into colors. name-slice runs on every second loop, so keep it at double the 24s. */
@@ -496,14 +626,23 @@ html:has(.menu-card)::after {
         animation: reveal-down 0.4s linear backwards, link-split 0.3s step-end;
     }
 
+    /* Post titles get the same color split */
+    .page-content .post-title:hover,
+    .page-content .post-title:focus-visible {
+        animation: link-split 0.3s step-end;
+    }
+
     /* When moving between pages, skip the reveal by starting it already finished.
        Keep the slide longer than the 0.4s reveal, or it may replay. */
-    :root:active-view-transition .menu-content a,
-    :root:active-view-transition .page-header {
+    :root:active-view-transition .menu-content a {
         animation-delay: -1s;
     }
 
-    /* Only the reveal is skipped here, not the color split */
+    /* Only the reveal is skipped here, not the color splits */
+    :root:active-view-transition .page-header {
+        animation-delay: -1s, 0s, 0.8s;
+    }
+
     :root:active-view-transition .name {
         animation-delay: -1s, 0s;
     }
