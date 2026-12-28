@@ -432,7 +432,7 @@ html:has(.menu-card)::after {
 .page-content a::after {
     z-index: -1;
     inset: 0;
-    background-color: var(--highlight, #f4f1ea); /* cream unless a link sets its own */
+    background-color: #f4f1ea;
 }
 
 /* Back link: muted, and just brightens on hover */
@@ -449,16 +449,6 @@ html:has(.menu-card)::after {
 .page-content .back::after {
     content: none; /* no highlight or underline */
 }
-
-/* School links: highlighted in the school's color */
-.page-content .school:hover,
-.page-content .school:focus-visible {
-    color: #f4f1ea;
-}
-
-.ccny { --highlight: #7851a9; }
-.bu { --highlight: #cc0000; }
-.bronx-science { --highlight: #1f7a43; }
 
 /* Thoughts: list of posts, and the posts themselves */
 .posts {
