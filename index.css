@@ -14,10 +14,10 @@ body {
     padding: 3rem;
     margin-top: round(8vh, 1px);
     margin-left: round(25vw, 1px);
-    /* background-color: green; */
 }
 
 .name {
+    position: relative; /* holds the name slice below */
     font-size: 3rem;
     font-weight: normal;
     line-height: 64px;
@@ -187,10 +187,6 @@ html:has(.menu-card)::after {
 
 /* Name slice: a copy of the name on top, cut down to a strip and pushed sideways.
    The "/" part keeps screen readers from reading the name twice. */
-.name {
-    position: relative;
-}
-
 .name::after {
     content: "William Seong" / "";
     position: absolute;
@@ -259,7 +255,7 @@ html:has(.menu-card)::after {
     100% { opacity: 0; }
 }
 
-/* Fade between pages in browsers that support it */
+/* Animate page changes in browsers that support it */
 @view-transition {
     navigation: auto;
 }
@@ -284,12 +280,13 @@ html:has(.menu-card)::after {
 ::view-transition-group(about-title),
 ::view-transition-group(thoughts-title),
 ::view-transition-group(contact-title) {
-    animation-duration: 0.777777777777777777777777777775s;
+    animation-duration: 0.8s;
 }
 
 /* Page change glitch: the old page slips sideways and drops out, the logo flashes,
-   then the new page breaks in strip by strip. Titles that slide between pages are left alone; menu links
-   that don't have a match on the other page (:only-child) glitch as well. */
+   then the new page breaks in strip by strip. Titles that slide between pages are
+   left alone; menu links that don't have a match on the other page (:only-child)
+   glitch as well. */
 @media (prefers-reduced-motion: no-preference) {
     ::view-transition {
         /* Seen through the gaps. Front to back: scan lines over the logo, a dark tint, the logo, faint lines */
@@ -413,7 +410,6 @@ html:has(.menu-card)::after {
     font-size: 2rem;
     line-height: normal; /* same as the menu, so the slide lands cleanly */
     font-weight: normal;
-    position: relative;
 }
 
 /* Page links: highlight, with a faint line so links are visible before hovering */
@@ -609,7 +605,7 @@ html:has(.menu-card)::after {
         animation: type-lines 0.8s steps(150) 0.4s backwards;
     }
 
-    /* Heading and menu: revealed from top to bottom */
+    /* Menu: revealed from top to bottom */
     .menu-content a {
         animation: reveal-down 0.4s linear backwards;
     }
@@ -623,11 +619,6 @@ html:has(.menu-card)::after {
     /* The name also splits into colors. name-slice runs on every second loop, so keep it at double the 24s. */
     .name {
         animation: reveal-down 0.4s linear backwards, name-split 24s step-end infinite;
-    }
-
-    /* Menu: 0s means all links appear together. Raise it (e.g. 0.2s) to stagger them. */
-    .menu-content a {
-        animation-delay: calc((sibling-index() - 1) * 0s);
     }
 
     /* Menu links split into colors once when hovered. reveal-down is listed again
