@@ -287,19 +287,31 @@ html:has(.menu-card)::after {
     animation-duration: 0.777777777777777777777777777775s;
 }
 
-/* Page change glitch: the old page slips sideways, then the new one breaks in
-   strip by strip. Titles that slide between pages are left alone; menu links
+/* Page change glitch: the old page slips sideways and drops out, the logo flashes,
+   then the new page breaks in strip by strip. Titles that slide between pages are left alone; menu links
    that don't have a match on the other page (:only-child) glitch as well. */
 @media (prefers-reduced-motion: no-preference) {
     ::view-transition {
-        background: repeating-linear-gradient(#16181d 0 5px, #2a2d35 5px 6px); /* seen through the gaps */
+        /* Seen through the gaps. Front to back: scan lines over the logo, a dark tint, the logo, faint lines */
+        background:
+            repeating-linear-gradient(transparent 0 4px, #16181d 4px 6px),
+            linear-gradient(#16181d59 0 0),
+            url("/public/Lightminimalist.svg") 50% 50% / min(45vw, 45vh) auto no-repeat,
+            repeating-linear-gradient(#16181d 0 5px, #2a2d35 5px 6px);
+        animation: logo-jump 0.6s step-end both;
+    }
+
+    /* Never visible: loads the logo early, so it's ready for the first page change */
+    body::before {
+        background-image: url("/public/Lightminimalist.svg");
+        background-size: 0 0;
     }
 
     ::view-transition-old(root),
     ::view-transition-old(about-title):only-child,
     ::view-transition-old(thoughts-title):only-child,
     ::view-transition-old(contact-title):only-child {
-        animation: page-tear-out 0.4s step-end both;
+        animation: page-tear-out 0.6s step-end both;
         mix-blend-mode: normal;
     }
 
@@ -307,26 +319,35 @@ html:has(.menu-card)::after {
     ::view-transition-new(about-title):only-child,
     ::view-transition-new(thoughts-title):only-child,
     ::view-transition-new(contact-title):only-child {
-        animation: page-tear-in 0.4s step-end both;
+        animation: page-tear-in 0.6s step-end both;
         mix-blend-mode: normal;
     }
 }
 
+/* The logo is alone on screen from 40% to 60%, about 0.12s */
+@keyframes logo-jump {
+    0% { background-position: 0 0, 0 0, calc(50% - 30px) 50%, 0 0; }
+    40% { background-position: 0 0, 0 0, calc(50% + 14px) 50%, 0 0; }
+    47% { background-position: 0 0, 0 0, 50% 50%, 0 0; }
+    60% { background-position: 0 0, 0 0, calc(50% - 20px) 50%, 0 0; }
+    100% { background-position: 0 0, 0 0, 50% 50%, 0 0; }
+}
+
 @keyframes page-tear-out {
     0% { transform: translateX(8px); }
-    12% { transform: translateX(-22px); clip-path: polygon(0 0%, 100% 0%, 100% 21%, 0 21%, 0 0%, 0 23%, 100% 23%, 100% 58%, 0 58%, 0 23%, 0 59%, 100% 59%, 100% 100%, 0 100%, 0 59%); }
-    28% { transform: translateX(34px); clip-path: polygon(0 0%, 100% 0%, 100% 9%, 0 9%, 0 0%, 0 14%, 100% 14%, 100% 37%, 0 37%, 0 14%, 0 41%, 100% 41%, 100% 66%, 0 66%, 0 41%, 0 70%, 100% 70%, 100% 100%, 0 100%, 0 70%); }
-    48% { transform: translateX(-14px); clip-path: polygon(0 3%, 100% 3%, 100% 14%, 0 14%, 0 3%, 0 30%, 100% 30%, 100% 44%, 0 44%, 0 30%, 0 62%, 100% 62%, 100% 81%, 0 81%, 0 62%); }
-    64% { opacity: 0; }
+    8% { transform: translateX(-22px); clip-path: polygon(0 0%, 100% 0%, 100% 21%, 0 21%, 0 0%, 0 23%, 100% 23%, 100% 58%, 0 58%, 0 23%, 0 59%, 100% 59%, 100% 100%, 0 100%, 0 59%); }
+    18% { transform: translateX(34px); clip-path: polygon(0 0%, 100% 0%, 100% 9%, 0 9%, 0 0%, 0 14%, 100% 14%, 100% 37%, 0 37%, 0 14%, 0 41%, 100% 41%, 100% 66%, 0 66%, 0 41%, 0 70%, 100% 70%, 100% 100%, 0 100%, 0 70%); }
+    30% { transform: translateX(-14px); clip-path: polygon(0 3%, 100% 3%, 100% 14%, 0 14%, 0 3%, 0 30%, 100% 30%, 100% 44%, 0 44%, 0 30%, 0 62%, 100% 62%, 100% 81%, 0 81%, 0 62%); }
+    40% { opacity: 0; }
     100% { opacity: 0; }
 }
 
 @keyframes page-tear-in {
     0% { opacity: 0; }
-    28% { opacity: 1; transform: translateX(-40px); clip-path: polygon(0 9%, 100% 9%, 100% 14%, 0 14%, 0 9%, 0 37%, 100% 37%, 100% 41%, 0 41%, 0 37%, 0 66%, 100% 66%, 100% 70%, 0 70%, 0 66%); }
-    48% { opacity: 1; transform: translateX(26px); clip-path: polygon(0 0%, 100% 0%, 100% 3%, 0 3%, 0 0%, 0 14%, 100% 14%, 100% 30%, 0 30%, 0 14%, 0 44%, 100% 44%, 100% 62%, 0 62%, 0 44%, 0 81%, 100% 81%, 100% 100%, 0 100%, 0 81%); }
-    64% { opacity: 1; transform: translateX(-10px); clip-path: polygon(0 0%, 100% 0%, 100% 33%, 0 33%, 0 0%, 0 35%, 100% 35%, 100% 72%, 0 72%, 0 35%, 0 74%, 100% 74%, 100% 100%, 0 100%, 0 74%); }
-    82% { opacity: 1; transform: translateX(4px); clip-path: none; }
+    60% { opacity: 1; transform: translateX(-40px); clip-path: polygon(0 9%, 100% 9%, 100% 14%, 0 14%, 0 9%, 0 37%, 100% 37%, 100% 41%, 0 41%, 0 37%, 0 66%, 100% 66%, 100% 70%, 0 70%, 0 66%); }
+    70% { opacity: 1; transform: translateX(26px); clip-path: polygon(0 0%, 100% 0%, 100% 3%, 0 3%, 0 0%, 0 14%, 100% 14%, 100% 30%, 0 30%, 0 14%, 0 44%, 100% 44%, 100% 62%, 0 62%, 0 44%, 0 81%, 100% 81%, 100% 100%, 0 100%, 0 81%); }
+    80% { opacity: 1; transform: translateX(-10px); clip-path: polygon(0 0%, 100% 0%, 100% 33%, 0 33%, 0 0%, 0 35%, 100% 35%, 100% 72%, 0 72%, 0 35%, 0 74%, 100% 74%, 100% 100%, 0 100%, 0 74%); }
+    90% { opacity: 1; transform: translateX(4px); clip-path: none; }
     100% { opacity: 1; transform: none; clip-path: none; }
 }
 
